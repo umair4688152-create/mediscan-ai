@@ -508,6 +508,19 @@ async function renderUpload(el) {
     fd.append("clinical_indication", el.querySelector("#u-ind").value);
     fd.append("model_key", mKey);
     fd.append("model_version", mVer);
+    if (selectedFile.name.toLowerCase().endsWith(".jpg") || selectedFile.name.toLowerCase().endsWith(".jpeg")) {
+      try {
+        const bmp = await createImageBitmap(selectedFile);
+        const cvs = document.createElement("canvas");
+        cvs.width = bmp.width;
+        cvs.height = bmp.height;
+        cvs.getContext("2d").drawImage(bmp, 0, 0);
+        const pngDataUrl = cvs.toDataURL("image/png");
+        fd.append("normalized_png_b64", pngDataUrl.split(",")[1] || "");
+      } catch {
+        // Fallback: server decodes raw JPEG directly
+      }
+    }
 
     el.querySelector("#u-prog").style.display = "block";
     try {
