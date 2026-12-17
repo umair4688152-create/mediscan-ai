@@ -1,0 +1,64 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: mediscan-postgres
+    environment:
+      POSTGRES_DB: mediscan_ai
+      POSTGRES_USER: mediscan
+      POSTGRES_PASSWORD: mediscan_change_me
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/postgres_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mediscan -d mediscan_ai"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  ai_service:
+    build:
+      context: .
+      dockerfile: Dockerfile.ai
+    container_name: mediscan-ai-service
+    environment:
+      AI_SERVICE_HOST: 0.0.0.0
+      AI_SERVICE_PORT: 8001
+      AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:-mediscan-internal-service-token-change-me}
+    volumes:
+      - ./model_registry:/app/model_registry:ro
+      - ./storage:/app/storage
+    ports:
+      - "8001:8001"
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: mediscan-backend
+    environment:
+      MEDISCAN_HOST: 0.0.0.0
+      MEDISCAN_PORT: 8000
+      DATABASE_URL: postgresql://mediscan:mediscan_change_me@postgres:5432/mediscan_ai
+      AI_SERVICE_URL: http://ai_service:8001
+      AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:-mediscan-internal-service-token-change-me}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-me-in-production}
+      DATA_ENCRYPTION_KEY: ${DATA_ENCRYPTION_KEY:-change-me-in-production}
+    volumes:
+      - ./storage:/app/storage
+      - ./model_registry:/app/model_registry:ro
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ai_service:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

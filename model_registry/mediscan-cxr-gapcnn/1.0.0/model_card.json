@@ -1,0 +1,159 @@
+{
+  "model_key": "mediscan-cxr-gapcnn",
+  "version": "1.0.0",
+  "display_name": "MediScan CXR GAP-CNN v1.0 (Research Demo)",
+  "architecture": "2-Layer Spatial ConvNet + Global Average Pooling + Softmax (Grad-CAM)",
+  "task_scope": "Chest X-ray pattern research: normal, pneumonia_pattern, lung_opacity_pattern",
+  "validation_status": "research_demo_only",
+  "supported_classes": [
+    "normal",
+    "pneumonia_pattern",
+    "lung_opacity_pattern"
+  ],
+  "preprocessing": "128x128 grayscale, 1-99 percentile clip, per-image z-score normalization",
+  "explainability_method": "Grad-CAM (GAP spatial activation weighting)",
+  "limitations": "Trained on synthetic chest radiograph research data only. NOT clinically validated. Cannot detect pneumothorax, effusion, nodules, or non-chest anatomy. Requires independent multi-center clinical validation before diagnostic use.",
+  "trained_at": "2026-12-17T20:24:35.356164+00:00",
+  "artifact_file": "weights.npz",
+  "eval_metrics": {
+    "evaluation_split": "held_out_patient_test",
+    "sample_count": 70,
+    "accuracy": 0.9,
+    "precision_macro": 0.9417,
+    "recall_macro": 0.8939,
+    "f1_macro": 0.905,
+    "sensitivity_macro": 0.8939,
+    "specificity_macro": 0.9369,
+    "auroc_macro": 0.9953,
+    "confusion_matrix": [
+      [
+        33,
+        0,
+        0
+      ],
+      [
+        7,
+        15,
+        0
+      ],
+      [
+        0,
+        0,
+        15
+      ]
+    ],
+    "per_class": {
+      "normal": {
+        "sensitivity": 1.0,
+        "specificity": 0.8108,
+        "precision": 0.825,
+        "support": 33
+      },
+      "pneumonia_pattern": {
+        "sensitivity": 0.6818,
+        "specificity": 1.0,
+        "precision": 1.0,
+        "support": 22
+      },
+      "lung_opacity_pattern": {
+        "sensitivity": 1.0,
+        "specificity": 1.0,
+        "precision": 1.0,
+        "support": 15
+      }
+    },
+    "roc_curves": {
+      "normal": {
+        "auroc": 0.9934,
+        "points": [
+          {
+            "fpr": 0.0,
+            "tpr": 0.0
+          },
+          {
+            "fpr": 0.0,
+            "tpr": 0.0303
+          },
+          {
+            "fpr": 0.0,
+            "tpr": 0.8788
+          },
+          {
+            "fpr": 0.0541,
+            "tpr": 0.8788
+          },
+          {
+            "fpr": 0.0541,
+            "tpr": 1.0
+          },
+          {
+            "fpr": 1.0,
+            "tpr": 1.0
+          },
+          {
+            "fpr": 1.0,
+            "tpr": 1.0
+          }
+        ]
+      },
+      "pneumonia_pattern": {
+        "auroc": 0.9924,
+        "points": [
+          {
+            "fpr": 0.0,
+            "tpr": 0.0
+          },
+          {
+            "fpr": 0.0,
+            "tpr": 0.0455
+          },
+          {
+            "fpr": 0.0,
+            "tpr": 0.9091
+          },
+          {
+            "fpr": 0.0833,
+            "tpr": 0.9091
+          },
+          {
+            "fpr": 0.0833,
+            "tpr": 1.0
+          },
+          {
+            "fpr": 1.0,
+            "tpr": 1.0
+          },
+          {
+            "fpr": 1.0,
+            "tpr": 1.0
+          }
+        ]
+      },
+      "lung_opacity_pattern": {
+        "auroc": 1.0,
+        "points": [
+          {
+            "fpr": 0.0,
+            "tpr": 0.0
+          },
+          {
+            "fpr": 0.0,
+            "tpr": 0.0667
+          },
+          {
+            "fpr": 0.0,
+            "tpr": 1.0
+          },
+          {
+            "fpr": 1.0,
+            "tpr": 1.0
+          },
+          {
+            "fpr": 1.0,
+            "tpr": 1.0
+          }
+        ]
+      }
+    }
+  }
+}

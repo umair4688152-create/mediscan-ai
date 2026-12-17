@@ -1,0 +1,17 @@
+# Core runtime dependencies (installed in local py311 environment)
+numpy>=1.26.0
+scipy>=1.11.0
+scikit-learn>=1.4.0
+pandas>=2.1.0
+pillow>=10.0.0
+matplotlib>=3.8.0
+
+# Optional Production Stack (for FastAPI / PostgreSQL / PyTorch / DICOM production deployment)
+# fastapi>=0.115.0
+# uvicorn[standard]>=0.30.0
+# psycopg[binary]>=3.2.0
+# PyJWT>=2.9.0
+# pydicom>=3.0.0
+# torch>=2.4.0
+# torchvision>=0.19.0
+# opencv-python-headless>=4.10.0

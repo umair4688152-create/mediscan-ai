@@ -1,0 +1,159 @@
+{
+  "model_key": "mediscan-cxr-radiomics",
+  "version": "1.0.0",
+  "display_name": "MediScan CXR Radiomics-MLP v1.0 (Research Demo)",
+  "architecture": "44-Feature Zonal Radiomics + StandardScaler + 2-Layer MLP (Occlusion Sensitivity)",
+  "task_scope": "Chest X-ray texture/zonal pattern research: normal, pneumonia_pattern, lung_opacity_pattern",
+  "validation_status": "research_demo_only",
+  "supported_classes": [
+    "normal",
+    "pneumonia_pattern",
+    "lung_opacity_pattern"
+  ],
+  "preprocessing": "128x128 grayscale, 1-99 percentile clip, per-image z-score normalization",
+  "explainability_method": "Spatial Occlusion Sensitivity Map (8x8 grid perturbation)",
+  "limitations": "Hand-crafted zonal radiomics features trained on synthetic research radiographs only. Sensitive to gross positioning shifts and NOT clinically validated for patient care.",
+  "trained_at": "2026-12-17T20:24:35.356164+00:00",
+  "artifact_file": "model.pkl",
+  "eval_metrics": {
+    "evaluation_split": "held_out_patient_test",
+    "sample_count": 70,
+    "accuracy": 0.9857,
+    "precision_macro": 0.9855,
+    "recall_macro": 0.9778,
+    "f1_macro": 0.9811,
+    "sensitivity_macro": 0.9778,
+    "specificity_macro": 0.9931,
+    "auroc_macro": 0.998,
+    "confusion_matrix": [
+      [
+        33,
+        0,
+        0
+      ],
+      [
+        0,
+        22,
+        0
+      ],
+      [
+        0,
+        1,
+        14
+      ]
+    ],
+    "per_class": {
+      "normal": {
+        "sensitivity": 1.0,
+        "specificity": 1.0,
+        "precision": 1.0,
+        "support": 33
+      },
+      "pneumonia_pattern": {
+        "sensitivity": 1.0,
+        "specificity": 0.9792,
+        "precision": 0.9565,
+        "support": 22
+      },
+      "lung_opacity_pattern": {
+        "sensitivity": 0.9333,
+        "specificity": 1.0,
+        "precision": 1.0,
+        "support": 15
+      }
+    },
+    "roc_curves": {
+      "normal": {
+        "auroc": 1.0,
+        "points": [
+          {
+            "fpr": 0.0,
+            "tpr": 0.0
+          },
+          {
+            "fpr": 0.0,
+            "tpr": 0.0303
+          },
+          {
+            "fpr": 0.0,
+            "tpr": 1.0
+          },
+          {
+            "fpr": 1.0,
+            "tpr": 1.0
+          },
+          {
+            "fpr": 1.0,
+            "tpr": 1.0
+          }
+        ]
+      },
+      "pneumonia_pattern": {
+        "auroc": 0.9953,
+        "points": [
+          {
+            "fpr": 0.0,
+            "tpr": 0.0
+          },
+          {
+            "fpr": 0.0,
+            "tpr": 0.0455
+          },
+          {
+            "fpr": 0.0,
+            "tpr": 0.7727
+          },
+          {
+            "fpr": 0.0208,
+            "tpr": 0.7727
+          },
+          {
+            "fpr": 0.0208,
+            "tpr": 1.0
+          },
+          {
+            "fpr": 1.0,
+            "tpr": 1.0
+          },
+          {
+            "fpr": 1.0,
+            "tpr": 1.0
+          }
+        ]
+      },
+      "lung_opacity_pattern": {
+        "auroc": 0.9988,
+        "points": [
+          {
+            "fpr": 0.0,
+            "tpr": 0.0
+          },
+          {
+            "fpr": 0.0,
+            "tpr": 0.0667
+          },
+          {
+            "fpr": 0.0,
+            "tpr": 0.9333
+          },
+          {
+            "fpr": 0.0182,
+            "tpr": 0.9333
+          },
+          {
+            "fpr": 0.0182,
+            "tpr": 1.0
+          },
+          {
+            "fpr": 1.0,
+            "tpr": 1.0
+          },
+          {
+            "fpr": 1.0,
+            "tpr": 1.0
+          }
+        ]
+      }
+    }
+  }
+}
